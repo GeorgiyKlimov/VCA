@@ -1,0 +1,33 @@
+(version 1)
+
+# Пользовательские правила DRC для Резонит (Базовый тариф, 35 мкм медь, 2 слоя)
+
+(rule "Минимальный зазор проводник-проводник"
+    (constraint clearance (min 0.2mm))
+    (condition "A.Type == 'Track' && B.Type == 'Track'"))
+
+(rule "Минимальная ширина проводника"
+    (constraint track_width (min 0.2mm))
+    (condition "A.Type == 'Track'"))
+
+(rule "Минимальный зазор между краями двух отверстий"
+    (constraint hole_to_hole (min 0.2mm))
+    (condition "A.Type == 'Pad' || A.Type == 'Via'"))
+
+(rule "Отступ элементов топологии от контура платы (Фрезерование)"
+    (constraint edge_clearance (min 0.25mm))
+    (condition "A.Type != 'Edge.Cuts'"))
+
+(rule "Предупреждение: Отступ от края под скрайбирование (V-Cut)"
+    (severity warning)
+    (constraint edge_clearance (min 0.4mm))
+    (condition "A.Type != 'Edge.Cuts'"))
+
+
+(rule "Минимальный поясок для металлизированных отверстий (PAD)"
+    (constraint annular_width (min 0.2mm))
+    (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'"))
+
+(rule "Минимальный поясок для переходных отверстий (VIA)"
+    (constraint annular_width (min 0.15mm))
+    (condition "A.Type == 'Via'"))
